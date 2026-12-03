@@ -12,12 +12,12 @@ const formatData = async (filepath) => {
 // Part One
 
 const partOne = async (input) => {
-  return input;
+  return 'TK';
 };
 
 // Part Two
 const partTwo = async (input) => {
-  return input;
+  return 'TK';
 };
 
 const solve = createSolver(formatData, partOne, partTwo, 'XX', import.meta.url);
