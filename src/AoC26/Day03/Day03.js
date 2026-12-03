@@ -30,7 +30,6 @@ const partOne = async (input) => {
 
   let numSquares = 0;
   for (const tree of treeCoords) {
-    console.log('tree', tree);
     const { row, col } = tree;
 
     // find all othe trees in current row to the right of current tree
@@ -58,8 +57,46 @@ const partOne = async (input) => {
 };
 
 // Part Two
+
+// count the number of times that four trees (#) occur
+// exactly at the four corners of any square
+// at any rotation
+
 const partTwo = async (input) => {
-  return 'TK';
+  const treeCoords = findAllTrees(input);
+  const treeSet = new Set(treeCoords.map((tree) => `${tree.row},${tree.col}`));
+
+  let numSquares = 0;
+  for (const tree of treeCoords) {
+    console.log('tree', tree);
+    const { row, col } = tree;
+
+    // find all other trees in current row or below to right of the current tree
+    const treesToRightOrBelow = treeCoords.filter(
+      (t) => t.row >= row && t.col > col
+    );
+
+    if (treesToRightOrBelow.length === 0) {
+      continue;
+    }
+
+    for (const nextTree of treesToRightOrBelow) {
+      const hDist = nextTree.col - col;
+      const vDist = nextTree.row - row;
+
+      const tree3 = { row: nextTree.row + hDist, col: nextTree.col - vDist };
+      const tree4 = { row: tree3.row - vDist, col: tree3.col - hDist };
+
+      if (
+        treeSet.has(`${tree3.row},${tree3.col}`) &&
+        treeSet.has(`${tree4.row},${tree4.col}`)
+      ) {
+        numSquares++;
+      }
+    }
+  }
+
+  return numSquares;
 };
 
 const solve = createSolver(formatData, partOne, partTwo, '03', import.meta.url);

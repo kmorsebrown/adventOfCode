@@ -66,11 +66,78 @@ describe('Day03', () => {
       expect(actual).toEqual(30);
     });
   });
-  describe.skip('partTwo', () => {
-    it('TK', async () => {
-      const args = [];
-      const actual = await partTwo(args);
-      expect(actual).toEqual(0);
+  describe('partTwo', () => {
+    it('counts 1 gird-aligned sqare', async () => {
+      const grid = ['#...#', '.....', '.....', '.....', '#...#'];
+      const actual = await partTwo(grid);
+      expect(actual).toEqual(1);
+    });
+    it('counts 1 square at < 90 degree rotation', async () => {
+      const grid = ['.#...', '....#', '.....', '#....', '...#.'];
+      const actual = await partTwo(grid);
+      expect(actual).toEqual(1);
+    });
+    it('counts 1 square at 90 degree rotation', async () => {
+      const grid = ['..#..', '.....', '#...#', '.....', '..#..'];
+      const actual = await partTwo(grid);
+      expect(actual).toEqual(1);
+    });
+    it('counts 1 square at > 90 degree rotation', async () => {
+      const grid = [
+        '....#..',
+        '.......',
+        '#......',
+        '.......',
+        '......#',
+        '.......',
+        '..#....',
+      ];
+      const actual = await partTwo(grid);
+      expect(actual).toEqual(1);
+    });
+    it('counts 6 sqares', async () => {
+      const sixSquareGrids = [
+        [
+          '#..#..#',
+          '.......',
+          '.......',
+          '#..#..#',
+          '.......',
+          '.......',
+          '#..#..#',
+        ],
+        [
+          '..#....',
+          '....#..',
+          '.#....#',
+          '...#...',
+          '#....#.',
+          '..#....',
+          '....#..',
+        ],
+      ];
+      for (const grid of sixSquareGrids) {
+        const actual = await partTwo(grid);
+        expect(actual).toEqual(6);
+      }
+    });
+    it('counts 5 sqares', async () => {
+      const grid = ['#.###', '.##.#', '##.##', '.#.#.', '.##.#'];
+      const actual = await partTwo(grid);
+      expect(actual).toEqual(5);
+    });
+    it('counts 196 sqares', async () => {
+      const grid = [
+        '#######',
+        '#######',
+        '#######',
+        '#######',
+        '#######',
+        '#######',
+        '#######',
+      ];
+      const actual = await partTwo(grid);
+      expect(actual).toEqual(196);
     });
   });
 });
