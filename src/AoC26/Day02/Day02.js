@@ -35,31 +35,19 @@ const getDistance = (program, startPosition) => {
 
   let totalDistance = distanceBetweenWaypoints(startPosition, program[0]);
 
-  console.log(
-    `Starting at ${startPosition}, moving to ${program[0]}: ${totalDistance}}`
-  );
   for (let i = 0; i < program.length - 1; i++) {
     const a = program[i];
     const b = program[i + 1];
-
     let distance = 0;
-
-    console.log(`Calculating distance between ${a} and ${b}`);
 
     if (distances.has(`${a}${b}`)) {
       distance = distances.get(`${a}${b}`);
-      console.log(
-        `Distance between ${a} and ${b} already calculated: ${distance}`
-      );
     } else {
       distance = distanceBetweenWaypoints(a, b);
       distances.set(`${a}${b}`, distance);
-      console.log(`Distance between ${a} and ${b} calculated: ${distance}`);
     }
 
     totalDistance += distance;
-
-    console.log(`Total distance so far: ${totalDistance}`);
   }
 
   return totalDistance;
