@@ -60,8 +60,34 @@ const partOne = async (input) => {
 };
 
 // Part Two
+
+// rearrange the colors in the robot's program so that each color causes the robot to move as far as possible
+const reArrangeProgram = (program, start) => {
+  let newProgram = [];
+  let remainingProgram = [...program];
+
+  for (let i = 0; i < program.length; i++) {
+    const currentPosition = i === 0 ? start : newProgram[i - 1];
+
+    const remainingColors = Array.from(new Set(remainingProgram));
+
+    // sort remaining colors based on distance from current position
+    const sortedColors = remainingColors.sort((a, b) => {
+      return (
+        distanceBetweenWaypoints(currentPosition, b) -
+        distanceBetweenWaypoints(currentPosition, a)
+      );
+    });
+
+    newProgram.push(sortedColors[0]);
+    remainingProgram.splice(remainingProgram.indexOf(sortedColors[0]), 1);
+  }
+
+  return newProgram;
+};
+
 const partTwo = async (input) => {
-  return 'TK';
+  return getDistance(reArrangeProgram(input, 'r'), 'r');
 };
 
 const solve = createSolver(formatData, partOne, partTwo, '02', import.meta.url);
@@ -73,4 +99,5 @@ export {
   partTwo,
   distanceBetweenWaypoints,
   getDistance,
+  reArrangeProgram,
 };

@@ -4,6 +4,7 @@ import {
   partTwo,
   distanceBetweenWaypoints,
   getDistance,
+  reArrangeProgram,
 } from './Day02.js';
 
 // npm test -- src/AoC26/Day02/Day02.spec.js
@@ -60,11 +61,62 @@ describe('Day02', () => {
       expect(actual).toEqual(16);
     });
   });
-  describe.skip('partTwo', () => {
-    it('TK', async () => {
-      const args = [];
-      const actual = await partTwo(args);
-      expect(actual).toEqual(0);
+  describe('reArrangeProgram', () => {
+    it('re-arranges program rybryb', () => {
+      const actual = reArrangeProgram(['r', 'y', 'b', 'r', 'y', 'b'], 'r');
+      expect(actual).toEqual(['r', 'r', 'b', 'b', 'y', 'y'], 'r');
+    });
+    it('re-arranges program vrvbvg', () => {
+      const actual = reArrangeProgram(['v', 'r', 'v', 'b', 'v', 'g'], 'r');
+      expect(actual).toEqual(['r', 'v', 'v', 'v', 'b', 'g']);
+    });
+  });
+  describe('partTwo', () => {
+    it('calculates re-arranged distance of program rybryb', async () => {
+      const actual = await partTwo(['r', 'r', 'b', 'b', 'y', 'y']);
+      expect(actual).toEqual(32);
+    });
+    it('calculates re-arranged distance of program vrvbvg', async () => {
+      const actual = await partTwo(['v', 'r', 'v', 'b', 'v', 'g']);
+      expect(actual).toEqual(33);
+    });
+    it('calculates re-arranged distance of program groovyyoyo', async () => {
+      const actual = await partTwo([
+        'g',
+        'r',
+        'o',
+        'o',
+        'v',
+        'y',
+        'y',
+        'o',
+        'y',
+        'o',
+      ]);
+      expect(actual).toEqual(55);
+    });
+    it('calculates re-arranged distance of program roygbvroygbvroygbv', async () => {
+      const actual = await partTwo([
+        'r',
+        'o',
+        'y',
+        'g',
+        'b',
+        'v',
+        'r',
+        'o',
+        'y',
+        'g',
+        'b',
+        'v',
+        'r',
+        'o',
+        'y',
+        'g',
+        'b',
+        'v',
+      ]);
+      expect(actual).toEqual(103);
     });
   });
 });
