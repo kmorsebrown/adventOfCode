@@ -28,7 +28,7 @@ const findCounts = (list) => {
 const findThreeMostCommon = (counts) => {
   const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
 
-  return [sorted[0][0], sorted[1][0], sorted[2][0]];
+  return sorted.slice(0, 3).map((x) => x[0]);
 };
 
 const partOne = async (input) => {
@@ -38,10 +38,29 @@ const partOne = async (input) => {
 };
 
 // Part Two
+
+// What do you get if you multiply together the three IDs which appear least often?
+
+const findThreeLeastCommon = (counts) => {
+  const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+
+  return sorted.slice(-3).map((x) => x[0]);
+};
+
 const partTwo = async (input) => {
-  return 'tk';
+  const counts = findCounts(input);
+  const threeLeastCommon = findThreeLeastCommon(counts);
+  return threeLeastCommon.reduce((a, b) => a * b);
 };
 
 const solve = createSolver(formatData, partOne, partTwo, '01', import.meta.url);
 
-export { solve, formatData, partOne, partTwo, findCounts, findThreeMostCommon };
+export {
+  solve,
+  formatData,
+  partOne,
+  partTwo,
+  findCounts,
+  findThreeMostCommon,
+  findThreeLeastCommon,
+};

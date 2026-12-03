@@ -4,6 +4,7 @@ import {
   partTwo,
   findCounts,
   findThreeMostCommon,
+  findThreeLeastCommon,
 } from './Day01.js';
 
 // npm test -- src/AoC26/Day01/Day01.spec.js
@@ -35,7 +36,6 @@ describe('Day01', () => {
       );
     });
   });
-
   describe('findThreeMostCommon', () => {
     it('Finds the three most common ids', async () => {
       const input = new Map([
@@ -52,16 +52,28 @@ describe('Day01', () => {
   });
   describe('partOne', () => {
     it('Multiplies the three most common ids in the array together', async () => {
-      const args = mockInput;
-      const actual = await partOne(args);
+      const actual = await partOne(mockInput);
       expect(actual).toEqual(186276);
     });
   });
-  describe.skip('partTwo', () => {
-    it('TK', async () => {
-      const args = [];
-      const actual = await partTwo(args);
-      expect(actual).toEqual(0);
+  describe('findThreeLeastCommon', () => {
+    it('Finds the three least common ids', async () => {
+      const input = new Map([
+        [57, 6],
+        [55, 1],
+        [76, 4],
+        [78, 3],
+        [45, 2],
+        [43, 5],
+      ]);
+      const actual = findThreeLeastCommon(input);
+      expect(actual).toEqual([78, 45, 55]);
+    });
+  });
+  describe('partTwo', () => {
+    it('Multiplies the three least common ids in the array together', async () => {
+      const actual = await partTwo(mockInput);
+      expect(actual).toEqual(193050);
     });
   });
 });
