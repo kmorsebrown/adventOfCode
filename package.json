@@ -11,12 +11,14 @@
     "2023": "rm -rf ./dist && mkdir ./dist && tsc && cp -r src/AoC23/puzzleInputs dist/AoC23/ && node dist/AoC23/AoC2023solve.js",
     "2024": "rm -rf ./Results.txt && node src/AoC24/AoC2024solve.js",
     "2025": "rm -rf ./Results.txt && node src/AoC25/AoC2025solve.js",
+    "2026": "rm -rf ./Results.txt && node src/AoC26/AoC2026solve.js",
     "test": "NODE_OPTIONS='--experimental-vm-modules' jest",
     "test:2021": "NODE_OPTIONS='--experimental-vm-modules' jest --testPathPattern=src/AoC21",
     "test:2022": "NODE_OPTIONS='--experimental-vm-modules' jest --testPathPattern=src/AoC22",
     "test:2023": "NODE_OPTIONS='--experimental-vm-modules' jest --testPathPattern=src/AoC23",
     "test:2024": "NODE_OPTIONS='--experimental-vm-modules' jest --testPathPattern=src/AoC24",
     "test:2025": "NODE_OPTIONS='--experimental-vm-modules' jest --testPathPattern=src/AoC25",
+    "test:2026": "NODE_OPTIONS='--experimental-vm-modules' jest --testPathPattern=src/AoC26",
     "test:utils": "NODE_OPTIONS='--experimental-vm-modules' jest --testPathPattern=src/Utils"
   },
   "repository": {

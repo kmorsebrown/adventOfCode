@@ -1,6 +1,6 @@
 import { formatData, partOne, partTwo } from './DayXX.js';
 
-// npm test -- src/AoC24/DayXX/DayXX.spec.js
+// npm test -- src/AoC26/DayXX/DayXX.spec.js
 
 describe('DayXX', () => {
   const mockInput = [];
