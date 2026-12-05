@@ -1,4 +1,11 @@
-import { formatData, partOne, partTwo, getMinSeqNum } from './Day04.js';
+import {
+  formatData,
+  partOne,
+  partTwo,
+  getMinSeqNum,
+  testSequence,
+  testCharIndex,
+} from './Day04.js';
 
 // npm test -- src/AoC26/Day04/Day04.spec.js
 
@@ -18,33 +25,65 @@ describe('Day04', () => {
       expect(actual).toEqual(mockInput);
     });
   });
+  describe('testSequence', () => {
+    it('returns true when sequence works', () => {
+      const actual = testSequence('ovyvo', 'o??v???y');
+      expect(actual).toBe(true);
+    });
+    it('returns false when sequence does not work', () => {
+      const actual = testSequence('ovyv', 'o??v???y');
+      expect(actual).toBe(false);
+    });
+  });
+  describe('testCharIndex', () => {
+    it('returns true when char index and seq length are correct', () => {
+      const actual = testCharIndex('b', '??b?', '??bg?v??');
+      expect(actual).toBe(true);
+    });
+    it('returns false when char index does not work', () => {
+      const actual = testCharIndex('v', '??v?', '??bg?v??');
+      expect(actual).toBe(false);
+    });
+    it('returns false when seq length is incorrect', () => {
+      const actual = testCharIndex('b', '??b', '??bg?v??');
+      expect(actual).toBe(false);
+    });
+    it('returns false when seq length is incorrect and char index is incorrect', () => {
+      const actual = testCharIndex('o', '??o', 'o??v???y');
+      expect(actual).toBe(false);
+    });
+  });
   describe('getMinSeqNum', () => {
     it('Returns 3 for rgbrgbrgbr', async () => {
       const actual = await getMinSeqNum('rgbrgbrgbr');
-      expect(actual).toEqual(3);
+      expect(actual).toEqual(3); //rgb
     });
-    it.skip('Returns 2 for ?rv', async () => {
+    it('Returns 2 for ?rv', async () => {
       const actual = await getMinSeqNum('?rv');
-      expect(actual).toEqual(2);
+      expect(actual).toEqual(2); //vr
     });
-    it.skip('Returns 5 for o??v???y', async () => {
+    it('Returns 5 for o??v???y', async () => {
       const actual = await getMinSeqNum('o??v???y');
-      expect(actual).toEqual(5);
+      expect(actual).toEqual(5); //possible ex: ovyvo
     });
-    it.skip('Returns 4 for ??bg?v??', async () => {
+    it('Returns 4 for ??bg?v??', async () => {
       const actual = await getMinSeqNum('??bg?v??');
-      expect(actual).toEqual(4);
+      expect(actual).toEqual(4); //possible ex: bvbg
     });
-    it.skip('Returns 1 for ??b?????', async () => {
+    it('Returns 1 for ??b?????', async () => {
       const actual = await getMinSeqNum('??b?????');
-      expect(actual).toEqual(1);
+      expect(actual).toEqual(1); //b
     });
     it('Returns 1 for ???', async () => {
       const actual = await getMinSeqNum('???');
-      expect(actual).toEqual(1);
+      expect(actual).toEqual(1); //literally any color
+    });
+    it('Returns 2 for go', async () => {
+      const actual = await getMinSeqNum('go');
+      expect(actual).toEqual(2); //go
     });
   });
-  describe.skip('partOne', () => {
+  describe('partOne', () => {
     it('returns the total number of instructions required to produce every barcode', async () => {
       const actual = await partOne(mockInput);
       expect(actual).toEqual(16);
