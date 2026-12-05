@@ -90,17 +90,33 @@ describe('Day04', () => {
       const actual = await getMinSeqNum('go');
       expect(actual).toEqual(2); //go
     });
-    it('Returns 6 for ?yboyg', async () => {
+    it('Returns 5 for ?yboyg', async () => {
       const actual = await getMinSeqNum('?yboyg');
-      expect(actual).toEqual(6); //?yboyg
+      expect(actual).toEqual(5); //gyboy
     });
     it('Returns 8 for rrrrrrrb', async () => {
       const actual = await getMinSeqNum('rrrrrrrb');
       expect(actual).toEqual(8); //rrrrrrrb
     });
-    it('Returns 4 for ????bgy', async () => {
+    it('Returns 3 for ????bgy', async () => {
       const actual = await getMinSeqNum('????bgy');
-      expect(actual).toEqual(4); //bgyb
+      expect(actual).toEqual(3); //ybg
+    });
+    it('Returns 4 for o?rr???', async () => {
+      const actual = await getMinSeqNum('o?rr???');
+      expect(actual).toEqual(4); //orrr
+    });
+    it('Returns 2 for bvb', async () => {
+      const actual = await getMinSeqNum('bvb');
+      expect(actual).toEqual(2); //bv
+    });
+    it('Returns 5 for gbbrgg', async () => {
+      const actual = await getMinSeqNum('gbbrgg');
+      expect(actual).toEqual(5); //gbbrg
+    });
+    it('Returns 4 for ygory', async () => {
+      const actual = await getMinSeqNum('ygory');
+      expect(actual).toEqual(4); //ygor
     });
   });
   describe('partOne', () => {

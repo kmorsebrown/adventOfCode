@@ -1,4 +1,4 @@
-import { getData } from '../../Utils/globalFunctions.js';
+import { getData, appendFile } from '../../Utils/globalFunctions.js';
 import { createSolver } from '../../Utils/createSolver.js';
 
 // https://adventofcode.com/2026/day/04
@@ -33,9 +33,7 @@ const testCharIndex = (char, sequence, barcode) => {
   const regex = new RegExp(char, 'g');
   const b_len = barcode.length;
   const s_len = sequence.length;
-  const testBarcode = sequence
-    .repeat(Math.round(b_len / s_len))
-    .slice(0, b_len);
+  const testBarcode = sequence.repeat(Math.ceil(b_len / s_len)).slice(0, b_len);
 
   const testIndexes = Array.from(
     testBarcode.matchAll(regex).map((match) => match.index)
@@ -59,65 +57,37 @@ const getMinSeqNum = (barcode) => {
   const uniqueCharacters = new Set(barcode.split(''));
   let sequence = '';
 
-  if (uniqueCharacters.has('?')) {
-    // barcode has illegible colors (?)
+  const legibleColors = [...uniqueCharacters].filter((item) => item !== '?');
 
-    const legibleColors = [...uniqueCharacters].filter((item) => item !== '?');
+  if (legibleColors.length < 2) {
+    // barcode has 0 or 1 legible colors
+    return 1;
+  } else {
+    // barcode as 2+ legible colors
+    let min = legibleColors.length;
+    const max = barcode.length;
 
-    if (legibleColors.length < 2) {
-      // barcode has 0 or 1 legible colors
-      return 1;
-    } else {
-      // barcode as 2+ legible colors
+    sequence = '?'.repeat(min - 1);
 
-      let min = legibleColors.length;
-      const max = barcode.length;
-
-      sequence = '?'.repeat(min - 1);
-
-      let iter_a = 0;
-
-      // first check if current sequence works
-      while (
-        testSequence(sequence, barcode) === false &&
-        sequence.length < max
-      ) {
-        iter_a++;
-        sequence = '?'.repeat(sequence.length);
-        sequence += '?';
-        // console.log(`sequence at ia ${iter_a}: ${sequence}`);
+    while (testSequence(sequence, barcode) === false && sequence.length < max) {
+      sequence = '?'.repeat(sequence.length);
+      sequence += '?';
+      for (let i = 0; i < sequence.length; i++) {
+        if (barcode[i] != '?') {
+          let newSequence =
+            sequence.substring(0, i) + barcode[i] + sequence.substring(i + 1);
+          sequence = newSequence;
+          continue;
+        }
         for (const char of legibleColors) {
-          for (let i = 0; i < sequence.length; i++) {
-            if (sequence[i] != '?') {
-              continue;
-            }
-            let newSequence =
-              sequence.substring(0, i) + char + sequence.substring(i + 1);
-            // console.log(newSequence);
-            if (testCharIndex(char, newSequence, barcode)) {
-              // char works at index i of sequence
-              // update sequence and break out of loop for current character
-              sequence = newSequence;
-              break;
-            }
-
-            // char didn't work at i of sequence
-            // move on to test next index
+          let newSequence =
+            sequence.substring(0, i) + char + sequence.substring(i + 1);
+          if (testCharIndex(char, newSequence, barcode)) {
+            sequence = newSequence;
+            break;
           }
         }
       }
-      // console.log(barcode, sequence, sequence.length);
-      return sequence.length;
-    }
-  } else {
-    // barcode has no illegible colors
-    const regex = /^(.+?)( ?\1)+/;
-    const repeatingChars = barcode.match(regex);
-
-    if (repeatingChars && testSequence(repeatingChars[1], barcode)) {
-      sequence = repeatingChars[1];
-    } else {
-      sequence = barcode;
     }
     return sequence.length;
   }
