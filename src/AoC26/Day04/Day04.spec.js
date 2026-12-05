@@ -30,9 +30,17 @@ describe('Day04', () => {
       const actual = testSequence('ovyvo', 'o??v???y');
       expect(actual).toBe(true);
     });
+    it('returns true for sequence rgb in barcode rgbrgbrgbr', () => {
+      const actual = testSequence('rgb', 'rgbrgbrgbr');
+      expect(actual).toBe(true);
+    });
     it('returns false when sequence does not work', () => {
       const actual = testSequence('ovyv', 'o??v???y');
       expect(actual).toBe(false);
+    });
+    it('returns true for sequence bgyb in barcode ????bgy', () => {
+      const actual = testSequence('bgyb', '????bgy');
+      expect(actual).toBe(true);
     });
   });
   describe('testCharIndex', () => {
@@ -81,6 +89,18 @@ describe('Day04', () => {
     it('Returns 2 for go', async () => {
       const actual = await getMinSeqNum('go');
       expect(actual).toEqual(2); //go
+    });
+    it('Returns 6 for ?yboyg', async () => {
+      const actual = await getMinSeqNum('?yboyg');
+      expect(actual).toEqual(6); //?yboyg
+    });
+    it('Returns 8 for rrrrrrrb', async () => {
+      const actual = await getMinSeqNum('rrrrrrrb');
+      expect(actual).toEqual(8); //rrrrrrrb
+    });
+    it('Returns 4 for ????bgy', async () => {
+      const actual = await getMinSeqNum('????bgy');
+      expect(actual).toEqual(4); //bgyb
     });
   });
   describe('partOne', () => {

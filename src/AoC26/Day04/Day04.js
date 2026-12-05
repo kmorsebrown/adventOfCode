@@ -12,9 +12,7 @@ const formatData = async (filepath) => {
 const testSequence = (sequence, barcode) => {
   const b_len = barcode.length;
   const s_len = sequence.length;
-  const testBarcode = sequence
-    .repeat(Math.round(b_len / s_len))
-    .slice(0, b_len);
+  const testBarcode = sequence.repeat(Math.ceil(b_len / s_len)).slice(0, b_len);
 
   for (let i = 0; i < barcode.length; i++) {
     if (barcode[i] === '?') {
@@ -75,40 +73,40 @@ const getMinSeqNum = (barcode) => {
       let min = legibleColors.length;
       const max = barcode.length;
 
-      sequence = '?'.repeat(min);
+      sequence = '?'.repeat(min - 1);
+
+      let iter_a = 0;
 
       // first check if current sequence works
-      while (testSequence(sequence, barcode) === false) {
+      while (
+        testSequence(sequence, barcode) === false &&
+        sequence.length < max
+      ) {
+        iter_a++;
+        sequence = '?'.repeat(sequence.length);
+        sequence += '?';
+        // console.log(`sequence at ia ${iter_a}: ${sequence}`);
         for (const char of legibleColors) {
-          let foundIndex = false;
-          while (!foundIndex) {
-            for (let i = 0; i < sequence.length; i++) {
-              if (sequence[i] != '?') {
-                continue;
-              }
-              let newSequence =
-                sequence.substring(0, i) + char + sequence.substring(i + 1);
-
-              if (testCharIndex(char, newSequence, barcode)) {
-                // char works at index i of sequence
-                // update sequence and break out of loop for current character
-                sequence = newSequence;
-                foundIndex = true;
-                break;
-              }
-
-              // char didn't work at i of sequence
-              // move on to test next index
+          for (let i = 0; i < sequence.length; i++) {
+            if (sequence[i] != '?') {
+              continue;
+            }
+            let newSequence =
+              sequence.substring(0, i) + char + sequence.substring(i + 1);
+            // console.log(newSequence);
+            if (testCharIndex(char, newSequence, barcode)) {
+              // char works at index i of sequence
+              // update sequence and break out of loop for current character
+              sequence = newSequence;
+              break;
             }
 
-            // if char didn't work at any index
-            // increase sequence length and loop again
-            if (!foundIndex) {
-              sequence += '?';
-            }
+            // char didn't work at i of sequence
+            // move on to test next index
           }
         }
       }
+      // console.log(barcode, sequence, sequence.length);
       return sequence.length;
     }
   } else {
@@ -116,8 +114,8 @@ const getMinSeqNum = (barcode) => {
     const regex = /^(.+?)( ?\1)+/;
     const repeatingChars = barcode.match(regex);
 
-    if (repeatingChars) {
-      sequence = barcode.match(regex);
+    if (repeatingChars && testSequence(repeatingChars[1], barcode)) {
+      sequence = repeatingChars[1];
     } else {
       sequence = barcode;
     }
