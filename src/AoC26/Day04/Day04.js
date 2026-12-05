@@ -1,4 +1,4 @@
-import { getData, appendFile } from '../../Utils/globalFunctions.js';
+import { getData } from '../../Utils/globalFunctions.js';
 import { createSolver } from '../../Utils/createSolver.js';
 
 // https://adventofcode.com/2026/day/04
@@ -7,6 +7,10 @@ import { createSolver } from '../../Utils/createSolver.js';
 const formatData = async (filepath) => {
   const data = await getData(filepath);
   return data.split('\n');
+};
+
+const formatDataPartTwo = (input) => {
+  return input.join('');
 };
 
 const testSequence = (sequence, barcode) => {
@@ -104,7 +108,8 @@ const partOne = async (input) => {
 
 // Part Two
 const partTwo = async (input) => {
-  return 'TK';
+  const megaBarcode = formatDataPartTwo(input);
+  return getMinSeqNum(megaBarcode);
 };
 
 const solve = createSolver(formatData, partOne, partTwo, '04', import.meta.url);
@@ -117,4 +122,5 @@ export {
   getMinSeqNum,
   testSequence,
   testCharIndex,
+  formatDataPartTwo,
 };

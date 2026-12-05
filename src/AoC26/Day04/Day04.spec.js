@@ -5,6 +5,7 @@ import {
   getMinSeqNum,
   testSequence,
   testCharIndex,
+  formatDataPartTwo,
 } from './Day04.js';
 
 // npm test -- src/AoC26/Day04/Day04.spec.js
@@ -18,11 +19,35 @@ describe('Day04', () => {
     '??b?????',
     '???',
   ];
+  const mockInputPartTwo = [
+    'rro??',
+    '?g',
+    '?g???',
+    '??r?????',
+    '??g?',
+    '??',
+    'yy?v?o',
+    '???v',
+    'b?g??',
+    '?y??v?or',
+    '????r?o',
+    '??',
+    '?????',
+    '?r??v?r',
+  ];
   describe('formatData', () => {
     it('Formats the data into an array', async () => {
       const args = new URL('./Day04TestData.txt', import.meta.url).pathname;
       const actual = await formatData(args);
       expect(actual).toEqual(mockInput);
+    });
+  });
+  describe('formatDataPartTwo', () => {
+    it('Formats the data into an array', () => {
+      const actual = formatDataPartTwo(mockInputPartTwo);
+      expect(actual).toEqual(
+        'rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r'
+      );
     });
   });
   describe('testSequence', () => {
@@ -125,11 +150,10 @@ describe('Day04', () => {
       expect(actual).toEqual(16);
     });
   });
-  describe.skip('partTwo', () => {
-    it('TK', async () => {
-      const args = [];
-      const actual = await partTwo(args);
-      expect(actual).toEqual(0);
+  describe('partTwo', () => {
+    it('returns the minimum instruction required to produce long barcode', async () => {
+      const actual = await partTwo(mockInputPartTwo);
+      expect(actual).toEqual(16);
     });
   });
 });
