@@ -179,6 +179,35 @@ const isOdd = (num) => {
   return num % 2 == 1;
 };
 
+// based on https://stackoverflow.com/questions/30340361/permutations-with-repetition-using-recursion-javascript
+
+const getAllPermutationsWithRepititions = (
+  inputArray,
+  maxSize,
+  includeBelow = false
+) => {
+  var holdingArr = [];
+  const getPerm = function (singleSolution, maxSize) {
+    if (singleSolution.length >= maxSize) {
+      holdingArr.push(singleSolution);
+      return;
+    }
+    for (var i = 0; i < inputArray.length; i++) {
+      getPerm(singleSolution.concat([inputArray[i]]), maxSize);
+    }
+  };
+
+  if (includeBelow) {
+    for (let i = 1; i <= maxSize; i++) {
+      getPerm([], i);
+    }
+  } else {
+    getPerm([], maxSize);
+  }
+
+  return holdingArr;
+};
+
 export {
   sum,
   sortDescending,
@@ -197,4 +226,5 @@ export {
   combinationRepetitionGenerator,
   isEven,
   isOdd,
+  getAllPermutationsWithRepititions,
 };
