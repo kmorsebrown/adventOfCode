@@ -9,6 +9,7 @@ import {
   cartesianGenerator,
   getCombinations,
   combinationRepetitionGenerator,
+  getAllPermutationsWithRepititions,
 } from './maths.js';
 // npm test -- src/Utils/maths.spec.js
 
@@ -349,6 +350,58 @@ describe('maths', () => {
       expect(gatheredResults).toHaveLength(2);
       expect(gatheredResults[0]).toEqual(['red', 'large']);
       expect(gatheredResults[1]).toEqual(['blue', 'large']);
+    });
+  });
+  describe('getAllPermutationsWithRepititions', () => {
+    it('should return all permutations up to size 2 from a 3-element array', () => {
+      const input = ['A', 'B', 'C'];
+      const expected = [
+        ['A'],
+        ['B'],
+        ['C'],
+        ['A', 'A'],
+        ['A', 'B'],
+        ['A', 'C'],
+        ['B', 'A'],
+        ['B', 'B'],
+        ['B', 'C'],
+        ['C', 'A'],
+        ['C', 'B'],
+        ['C', 'C'],
+      ];
+      const result = getAllPermutationsWithRepititions(input, 2, true);
+      expect(result).toEqual(expected);
+    });
+    it('should return all permutations of size 2 from a 3-element array', () => {
+      const input = ['A', 'B', 'C'];
+      const expected = [
+        ['A', 'A'],
+        ['A', 'B'],
+        ['A', 'C'],
+        ['B', 'A'],
+        ['B', 'B'],
+        ['B', 'C'],
+        ['C', 'A'],
+        ['C', 'B'],
+        ['C', 'C'],
+      ];
+      const result = getAllPermutationsWithRepititions(input, 2);
+      expect(result).toEqual(expected);
+    });
+    it('should return all permutations of size 3 from a 2-element array', () => {
+      const input = ['A', 'B'];
+      const expected = [
+        ['A', 'A', 'A'],
+        ['A', 'A', 'B'],
+        ['A', 'B', 'A'],
+        ['A', 'B', 'B'],
+        ['B', 'A', 'A'],
+        ['B', 'A', 'B'],
+        ['B', 'B', 'A'],
+        ['B', 'B', 'B'],
+      ];
+      const result = getAllPermutationsWithRepititions(input, 2);
+      expect(result).toEqual(expected);
     });
   });
 });
