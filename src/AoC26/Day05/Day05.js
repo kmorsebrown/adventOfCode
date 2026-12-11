@@ -48,6 +48,39 @@ const parseCommand = (displayedValue, command) => {
   }
 };
 
+const parseCommandPart2 = (displayedValue, command) => {
+  let newValue = 0;
+  // command is only digits
+  if (/^\d+$/.test(command)) {
+    displayedValue === 0
+      ? (newValue = Number(command))
+      : (newValue = Number(`${displayedValue}${command}`));
+  } else if (command.startsWith('*')) {
+    const digit = command.replace(/\D/g, '');
+    newValue = displayedValue * Number(digit);
+  } else if (command.startsWith('/')) {
+    const digit = command.replace(/\D/g, '');
+    newValue = Math.floor(displayedValue / Number(digit));
+  } else if (command.includes('->')) {
+    const digits = command.split('->');
+    newValue = Number(`${displayedValue}`.replaceAll(digits[0], digits[1]));
+  } else if (command === 'oct') {
+    newValue = Number(displayedValue.toString(8));
+  } else if (command === 'bksp') {
+    const stringified = `${displayedValue}`;
+    stringified.length === 1
+      ? (newValue = 0)
+      : (newValue = Number(stringified.slice(0, -1)));
+  }
+
+  const numDigits = (Math.log(newValue) * Math.LOG10E + 1) | 0;
+  if (numDigits > 4) {
+    return displayedValue;
+  }
+
+  return newValue;
+};
+
 const parseCommandSequence = (commands) => {
   let value = INIT_VALUE;
   for (let i = 0; i < commands.length; i++) {
@@ -73,7 +106,30 @@ const partOne = async (input) => {
 
 // Part Two
 const partTwo = async (input) => {
-  return 'TK';
+  const uniqueNumbers = new Set();
+
+  const getPerm = function (currentVal, nextCommand) {
+    let nextVal = currentVal;
+    if (nextCommand !== '') {
+      const possibleVal = parseCommandPart2(currentVal, nextCommand);
+      if (uniqueNumbers.has(possibleVal)) {
+        return;
+      } else if (typeof possibleVal === 'number') {
+        uniqueNumbers.add(possibleVal);
+        nextVal = possibleVal;
+      }
+    }
+
+    for (var i = 0; i < input.length; i++) {
+      getPerm(nextVal, input[i]);
+    }
+  };
+
+  getPerm(0, '');
+
+  return sum([...uniqueNumbers]);
+
+  // return maxButtonPressReached(9999, ['9', '*9', '/2', '1->9', 'oct', 'bksp']);
 };
 
 const solve = createSolver(formatData, partOne, partTwo, '05', import.meta.url);
@@ -85,4 +141,5 @@ export {
   partTwo,
   parseCommand,
   parseCommandSequence,
+  parseCommandPart2,
 };

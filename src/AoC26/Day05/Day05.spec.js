@@ -4,6 +4,7 @@ import {
   partTwo,
   parseCommand,
   parseCommandSequence,
+  parseCommandPart2,
 } from './Day05.js';
 
 // npm test -- src/AoC26/Day05/Day05.spec.js
@@ -65,18 +66,25 @@ describe('Day05', () => {
       expect(actual).toEqual(expected);
     });
   });
-
+  describe('parseCommandPart2', () => {
+    it.each([
+      [4096, '*2', 8192],
+      [8192, '*2', 8192],
+    ])('%d + [%s] => %d', (displayed, command, expected) => {
+      const actual = parseCommandPart2(displayed, command);
+      expect(actual).toEqual(expected);
+    });
+  });
   describe('partOne', () => {
     it('Returns the sum of all numbers reachable with at most 3 button presses', async () => {
       const actual = await partOne(mockInput);
       expect(actual).toEqual(4268);
     });
   });
-  describe.skip('partTwo', () => {
-    it('TK', async () => {
-      const args = [];
-      const actual = await partTwo(args);
-      expect(actual).toEqual(0);
+  describe('partTwo', () => {
+    it('Returns the sum of all numbers reachable with any number of button presses', async () => {
+      const actual = await partTwo(mockInput);
+      expect(actual).toEqual(35332647);
     });
   });
 });
